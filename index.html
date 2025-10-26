@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>STICKERS ITALIA</title>
+  <meta name="description" content="Stickers personalizzati — STICKERS ITALIA" />
+  <style>
+    :root{
+      --bg:#061024; --card:#081428; --accent:#0ea5a4; --muted:#9fb0bf;
+      --radius:12px; --maxw:1100px; --red:#e03131;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#02101b);color:#e6f3f5;line-height:1.4}
+    .wrap{max-width:var(--maxw);margin:20px auto;padding:18px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:10px;background:rgba(255,255,255,0.03);display:grid;place-items:center;font-weight:800;color:var(--accent)}
+    nav a{color:var(--muted);text-decoration:none;margin-left:12px;font-weight:600}
+    nav a.active{color:#fff}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+    h1,h2,h3{margin:0}
+    p.lead{color:var(--muted);margin-top:8px}
+    .page{margin-top:18px}
+    .hidden{display:none}
+    .small{font-size:13px;color:var(--muted)}
+    /* form inputs: testo rosso come richiesto */
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--red);margin-top:8px}
+    button{margin-top:12px;padding:10px 14px;border-radius:10px;border:0;background:var(--accent);color:#022;font-weight:700;cursor:pointer}
+    /* slider */
+    .slider{position:relative;overflow:hidden;border-radius:12px;margin-top:16px}
+    .slides{display:flex;transition:transform 0.6s ease}
+    .slides img{width:100%;height:360px;object-fit:cover;flex-shrink:0;display:block}
+    .slider-nav{position:absolute;top:50%;left:0;right:0;display:flex;justify-content:space-between;transform:translateY(-50%);padding:0 12px}
+    .slider-nav button{background:rgba(0,0,0,0.35);border:0;color:white;padding:8px;border-radius:999px;cursor:pointer}
+    /* layout responsive */
+    @media (max-width:880px){
+      .slides img{height:220px}
+    }
+    footer{margin-top:28px;color:var(--muted);text-align:center;font-size:14px;padding-bottom:30px}
+    /* confirmation view */
+    .confirm{display:grid;place-items:center;padding:30px;text-align:center}
+    /* small helpers */
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">SI</div>
+        <div>
+          <div style="font-weight:800;font-size:16px">STICKERS ITALIA</div>
+          <div style="font-size:13px;color:var(--muted)">Stickers personalizzati — Veloci e di qualità</div>
+        </div>
+      </div>
+
+      <nav aria-label="Menu principale">
+        <a href="#home" data-nav="home" class="active">Home</a>
+        <a href="#ordina" data-nav="ordina">Ordina</a>
+        <a href="#chisiamo" data-nav="chisiamo">Chi siamo</a>
+        <a href="#contattaci" data-nav="contattaci">Contattaci</a>
+        <a href="#termini" data-nav="termini">Termini e condizioni</a>
+        <a href="#pagamenti" data-nav="pagamenti">Metodi di pagamento</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HOME -->
+      <section id="home" class="page" aria-labelledby="home_title">
+        <div class="card" style="display:flex;flex-direction:column;gap:12px">
+          <div>
+            <h1 id="home_title">Benvenuto su STICKERS ITALIA</h1>
+            <p class="lead">Stampa adesivi resistenti e personalizzati. Scegli formato, quantità, carica il file e ricevi un preventivo.</p>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            <a href="#ordina" data-nav="ordina"><button>Ordina ora</button></a>
+            <div class="small muted">Sconto 10% sul primo ordine con codice <strong>WELCOME10</strong></div>
+          </div>
+        </div>
+
+        <div class="slider card" aria-hidden="false">
+          <div class="slides" id="slides">
+            <!-- sostituisci questi src con i tuoi file in assets/ oppure usa URL -->
+            <img src="assets/slide1.jpg" alt="Esempio sticker 1">
+            <img src="assets/slide2.jpg" alt="Esempio sticker 2">
+            <img src="assets/slide3.jpg" alt="Esempio sticker 3">
+          </div>
+          <div class="slider-nav" aria-hidden="true">
+            <button onclick="prevSlide()">❮</button>
+            <button onclick="nextSlide()">❯</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ORDINA -->
+      <section id="ordina" class="page hidden" aria-labelledby="ordina_title">
+        <div class="card">
+          <h2 id="ordina_title">Modulo d'ordine</h2>
+          <p class="small">Compila i campi, carica il PDF (solo formato .pdf). L'ordine verrà simulato e mostreremo la pagina di conferma.</p>
+
+          <form id="orderForm" novalidate>
+            <!-- MODELLO -->
+            <label for="model">Modello</label>
+            <select id="model" name="model" required>
+              <option value="">Seleziona modello</option>
+              <option value="tondo">Tondo</option>
+              <option value="quadro">Quadrato</option>
+              <option value="rettangolare">Rettangolare</option>
+            </select>
+
+            <!-- DIMENSIONI dinamiche -->
+            <label for="size">Dimensione / Misura</label>
+            <select id="size" name="size" required>
+              <option value="">Scegli prima il modello</option>
+            </select>
+
+            <!-- METRI -->
+            <label for="metri">Metri (1–20)</label>
+            <input id="metri" name="metri" type="number" min="1" max="20" value="1" required>
+
+            <!-- UPLOAD PDF (client-side only) -->
+            <label for="filepdf">Carica il tuo file (PDF)</label>
+            <input id="filepdf" name="filepdf" type="file" accept="application/pdf" required>
+            <div class="small muted">Accettiamo solo PDF. Max consigliato 8 MB. (Simulazione client-side)</div>
+
+            <!-- MODALITA' CONSEGNA -->
+            <label for="consegna">Modalità consegna</label>
+            <select id="consegna" name="consegna" required>
+              <option value="">Seleziona modalità</option>
+              <option value="roma">Consegna su Roma</option>
+              <option value="italia">Consegna Italia</option>
+              <option value="isole">Consegna Italia isole</option>
+            </select>
+
+            <!-- EMAIL CLIENTE -->
+            <label for="emailc">Email per preventivo</label>
+            <input id="emailc" name="emailc" type="email" placeholder="tuo@email.it" required>
+
+            <!-- CAPTCHA -->
+            <label for="captcha">Sommare 6 + 3 = ?</label>
+            <input id="captcha" name="captcha" type="number" placeholder="Risposta" required>
+
+            <button type="submit">Invia ordine</button>
+            <div id="orderError" class="small" style="color:#ff9b9b;margin-top:8px"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- CHI SIAMO (testo in bianco come richiesto) -->
+      <section id="chisiamo" class="page hidden" aria-labelledby="about_title">
+        <div class="card">
+          <h2 id="about_title">Chi siamo</h2>
+          <p style="color:#ffffff; margin-top:8px">
+            STICKERS ITALIA è un laboratorio specializzato nella produzione di adesivi personalizzati per brand, eventi e privati.
+            Utilizziamo materiali resistenti e tecniche di stampa professionali per garantire colori vivaci e lunga durata.
+            La nostra mission è trasformare le tue idee in sticker di qualità con produzione rapida e consegna tracciata in tutta Italia.
+          </p>
+        </div>
+      </section>
+
+      <!-- CONTATTACI -->
+      <section id="contattaci" class="page hidden" aria-labelledby="contact_title">
+        <div class="card">
+          <h2 id="contact_title">Contattaci</h2>
+          <p class="small">Per informazioni generali: <strong>info@stickersitalia.it</strong></p>
+          <p class="small">Telefono: +39 02 1234 5678</p>
+          <p class="small">Indirizzo: Via Esempio 12, Milano</p>
+        </div>
+      </section>
+
+      <!-- TERMINI E CONDIZIONI (testo di esempio, adattalo legalmente) -->
+      <section id="termini" class="page hidden" aria-labelledby="terms_title">
+        <div class="card">
+          <h2 id="terms_title">Termini e condizioni</h2>
+          <div style="margin-top:10px" class="small">
+            <p><strong>Introduzione.</strong> Le presenti condizioni regolano l'utilizzo del sito e la vendita dei prodotti offerti da STICKERS ITALIA. Si prega di leggere con attenzione.</p>
+            <p><strong>Ordini e conferme.</strong> Gli ordini sono validi solo dopo la conferma via email da parte di STICKERS ITALIA. Tempi di produzione e consegna indicati sono stime e non vincolanti.</p>
+            <p><strong>Responsabilità sui contenuti.</strong> Il cliente garantisce di essere titolare dei diritti relativi alle grafiche inviate; STICKERS ITALIA non è responsabile per violazioni di terzi.</p>
+            <p><strong>Resi e reclami.</strong> Eventuali difetti devono essere segnalati entro 7 giorni dalla ricezione: il servizio clienti valuterà il caso e proporrà rimedio o ristampa.</p>
+            <p><em>Testo di esempio generico. Non sostituisce una consulenza legale: adatta e integra per la tua attività e la normativa vigente.</em></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- METODI DI PAGAMENTO -->
+      <section id="pagamenti" class="page hidden" aria-labelledby="pay_title">
+        <div class="card">
+          <h2 id="pay_title">Metodi di pagamento</h2>
+          <div style="margin-top:10px" class="small">
+            <ul>
+              <li>PayPal</li>
+              <li>Bonifico anticipato</li>
+              <li>Postepay</li>
+            </ul>
+            <p class="small muted">Per pagamenti online utilizziamo gateway sicuri. I dati di pagamento non vengono memorizzati sul sito (simulazione).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA DI CONFERMA (viene mostrata dopo submit) -->
+      <section id="confirm" class="page hidden" aria-labelledby="confirm_title">
+        <div class="card confirm" role="status">
+          <h2 id="confirm_title">Il tuo ordine è stato completato</h2>
+          <p class="small" style="margin-top:10px">A breve riceverai una mail di conferma con il riepilogo dei dati. Grazie per aver ordinato con STICKERS ITALIA.</p>
+          <p class="small muted" id="confirmDetails" style="margin-top:12px"></p>
+          <div style="margin-top:14px"><a href="#home" data-nav="home"><button>Vai alla Home</button></a></div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="small">© <span id="year"></span> STICKERS ITALIA — Tutti i diritti riservati</div>
+    </footer>
+  </div>
+
+  <script>
+    // NAV HASH (single-file navigation)
+    const pages = ['home','ordina','chisiamo','contattaci','termini','pagamenti','confirm'];
+    function showPage(name){
+      pages.forEach(p => {
+        const el = document.getElementById(p);
+        if(!el) return;
+        el.classList.toggle('hidden', p !== name);
+      });
+      document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.dataset.nav === name));
+      // focus per accessibilità
+      const first = document.querySelector('#' + name + ' h2, #' + name + ' h1');
+      if(first){ first.setAttribute('tabindex','-1'); first.focus(); }
+    }
+    function handleHash(){
+      const h = location.hash.replace('#','') || 'home';
+      showPage(pages.includes(h) ? h : 'home');
+    }
+    window.addEventListener('hashchange', handleHash);
+    window.addEventListener('load', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      handleHash();
+      startSlider();
+      attachNavLinks();
+    });
+
+    function attachNavLinks(){
+      document.querySelectorAll('a[data-nav]').forEach(a => {
+        a.addEventListener('click', (ev) => { ev.preventDefault(); location.hash = a.dataset.nav; });
+      });
+    }
+
+    // SLIDER
+    let currentSlide = 0;
+    function startSlider(){
+      const slides = document.querySelectorAll('.slides img');
+      if(!slides.length) return;
+      setInterval(() => nextSlide(), 4000);
+    }
+    function nextSlide(){
+      const slidesDiv = document.getElementById('slides');
+      const slides = document.querySelectorAll('.slides img');
+      if(!slides.length) return;
+      currentSlide = (currentSlide + 1) % slides.length;
+      slidesDiv.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }
+    function prevSlide(){
+      const slidesDiv = document.getElementById('slides');
+      const slides = document.querySelectorAll('.slides img');
+      if(!slides.length) return;
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      slidesDiv.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }
+
+    // ORDINA: dropdown dinamici per modello -> dimensioni
+    const modelEl = document.getElementById('model');
+    const sizeEl = document.getElementById('size');
+    const options = {
+      tondo: [
+        {v:'diam4', t:'Diametro 4 cm'},
+        {v:'diam5', t:'Diametro 5 cm'},
+        {v:'diam6', t:'Diametro 6 cm'},
+        {v:'diam7', t:'Diametro 7 cm'}
+      ],
+      quadro: [
+        {v:'3x3', t:'3 x 3 cm'},
+        {v:'4x4', t:'4 x 4 cm'},
+        {v:'5x5', t:'5 x 5 cm'},
+        {v:'6x6', t:'6 x 6 cm'}
+      ],
+      rettangolare: [
+        {v:'3x5', t:'3 x 5 cm'},
+        {v:'5x7', t:'5 x 7 cm'},
+        {v:'8x10', t:'8 x 10 cm'}
+      ]
+    };
+
+    modelEl.addEventListener('change', () => {
+      const v = modelEl.value;
+      sizeEl.innerHTML = '';
+      if(!v){
+        sizeEl.innerHTML = '<option value="">Scegli prima il modello</option>';
+        return;
+      }
+      sizeEl.innerHTML = '<option value="">Seleziona misura</option>';
+      (options[v] || []).forEach(opt => {
+        const o = document.createElement('option');
+        o.value = opt.v; o.textContent = opt.t;
+        sizeEl.appendChild(o);
+      });
+    });
+
+    // Order form handling (client-side simulation)
+    const orderForm = document.getElementById('orderForm');
+    const orderError = document.getElementById('orderError');
+    orderForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      orderError.textContent = '';
+
+      // simple validation
+      const model = modelEl.value;
+      const size = sizeEl.value;
+      const metri = document.getElementById('metri').value;
+      const fileInput = document.getElementById('filepdf');
+      const consegna = document.getElementById('consegna').value;
+      const emailc = document.getElementById('emailc').value;
+      const captcha = parseInt(document.getElementById('captcha').value, 10);
+
+      if(!model){ orderError.textContent = 'Seleziona il modello.'; location.hash='ordina'; return; }
+      if(!size){ orderError.textContent = 'Seleziona la misura.'; location.hash='ordina'; return; }
+      if(!(metri >= 1 && metri <= 20)){ orderError.textContent = 'Inserisci un valore metri tra 1 e 20.'; return; }
+      if(!fileInput.files.length){ orderError.textContent = 'Carica il file PDF.'; return; }
+      const f = fileInput.files[0];
+      // check type and extension
+      const allowedMime = ['application/pdf'];
+      const allowedExt = ['pdf'];
+      const name = f.name || '';
+      const ext = name.split('.').pop().toLowerCase();
+      if(!allowedMime.includes(f.type) || !allowedExt.includes(ext)){
+        orderError.textContent = 'Formato non consentito: carica un PDF.';
+        return;
+      }
+      if(!consegna){ orderError.textContent = 'Seleziona la modalità di consegna.'; return; }
+      if(!emailc || !/^\S+@\S+\.\S+$/.test(emailc)){ orderError.textContent = 'Inserisci una email valida.'; return; }
+      if(captcha !== 9){ orderError.textContent = 'Captcha errato.'; return; } // 6+3=9
+
+      // tutto OK: simuliamo l'invio
+      // Compiliamo un riepilogo e mostriamo la pagina di conferma
+      const adminEmail = 'produzione.1221creativelab@gmail.com';
+      const summary = `
+        Modello: ${model}
+        Misura: ${size}
+        Metri: ${metri}
+        Consegna: ${consegna}
+        Email cliente: ${emailc}
+        File: ${name}
+        Inviato a: ${adminEmail}
+      `.replace(/\n\s+/g,'\n').trim();
+
+      // mostra conferma (simulazione invio)
+      document.getElementById('confirmDetails').textContent = 'Riepilogo: ' + summary.replace(/\n/g,' | ');
+      location.hash = 'confirm';
+
+      // Nota: qui NON c'è invio reale. In una versione con backend si invierebbe email e allegato.
+    });
+
+    // prevenire navigazione con hash iniziale default
+    if(!location.hash) location.hash = '#home';
+  </script>
+</body>
+</html>
